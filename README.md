@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Media Tracker
 
-## Getting Started
+App personale per tracciare film, serie TV e videogiochi guardati/giocati, con dati recuperati automaticamente da TMDB e RAWG. PWA installabile su iPhone e Mac.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js 16 (App Router, TypeScript, Tailwind CSS v4)
+- Supabase (database Postgres)
+- TMDB API (film e serie) e RAWG API (videogiochi)
+- Deploy su Vercel
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup locale
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Installa le dipendenze:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Copia `.env.example` in `.env.local` e compila i valori:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   - `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`: dal progetto Supabase (Settings > API)
+   - `TMDB_API_KEY`: chiave API v3 da [themoviedb.org](https://www.themoviedb.org/settings/api)
+   - `RAWG_API_KEY`: chiave da [rawg.io/apidocs](https://rawg.io/apidocs)
+   - `APP_PASSWORD`: password a scelta per proteggere l'accesso all'app
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Esegui una volta lo schema del database: apri il progetto Supabase → **SQL Editor** → incolla e lancia il contenuto di [`supabase/schema.sql`](supabase/schema.sql).
 
-## Deploy on Vercel
+4. Avvia il server di sviluppo:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Apri [http://localhost:3000](http://localhost:3000).
+
+## Deploy su Vercel
+
+1. Importa questa repo su [vercel.com/new](https://vercel.com/new).
+2. Aggiungi le stesse variabili d'ambiente di `.env.local` nelle impostazioni del progetto Vercel (Settings → Environment Variables).
+3. Deploy. Ad ogni push su `main` Vercel farà un nuovo deploy automatico.
+
+## Funzionalità
+
+- Aggiunta titoli con ricerca automatica su TMDB (film/serie) o RAWG (videogiochi): copertina, anno, sinossi, generi, regista/durata o sviluppatore/piattaforme vengono compilati automaticamente.
+- Dati personali per titolo: stato, voto (1-10), note, data di completamento.
+- Lista con filtri (tipo, genere, stato, anno), ordinamento e ricerca testuale.
+- Installabile come PWA su iPhone (Safari → Condividi → Aggiungi a Home) e Mac.
+- Accesso protetto da una password condivisa (nessuna gestione utenti).
